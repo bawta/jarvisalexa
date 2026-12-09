@@ -175,7 +175,7 @@ object VoiceCommandRegistry {
                 name = AuthorizedCommandName.END_VOICE_CONVERSATION.functionName,
                 description = AuthorizedCommandName.END_VOICE_CONVERSATION.description,
                 parameters = mapOf(
-                    "reason" to Schema.str(
+                    "reason" to Schema.string(
                         description = "Motivo curto do encerramento da conversa."
                     )
                 ),
