@@ -62,6 +62,20 @@ class NetworkMonitor(context: Context) {
         }
     }
 
+    fun inspectConnectionDetails(): Pair<Boolean, String> {
+        val activeNetwork = connectivityManager.activeNetwork ?: return false to "none"
+        val caps = connectivityManager.getNetworkCapabilities(activeNetwork) ?: return false to "none"
+        val validated = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+            caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+        val transport = when {
+            caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> "wifi"
+            caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> "ethernet"
+            caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> "cellular"
+            else -> if (caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)) "network" else "none"
+        }
+        return validated to transport
+    }
+
     private fun checkCurrentConnectivity(): Boolean {
         val activeNetwork = connectivityManager.activeNetwork ?: return false
         val capabilities = connectivityManager.getNetworkCapabilities(activeNetwork) ?: return false

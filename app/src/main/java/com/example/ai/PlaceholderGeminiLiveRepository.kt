@@ -71,6 +71,11 @@ class PlaceholderGeminiLiveRepository : AiRepository {
         _events.emit(LiveSessionEvent.TurnComplete)
     }
 
+    override suspend fun interruptTurn() {
+        if (!connected) return
+        _events.emit(LiveSessionEvent.Interrupted)
+    }
+
     override suspend fun disconnect() {
         connected = false
         accumulatedAudioBytes = 0L

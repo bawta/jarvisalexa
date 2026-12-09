@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.MediaRecorder
+import android.media.audiofx.AcousticEchoCanceler
 import com.example.diagnostics.DiagnosticLevel
 import com.example.diagnostics.JarvisDiagnostics
 import com.example.model.AudioInputSourcePreference
@@ -17,12 +18,25 @@ import kotlinx.coroutines.withContext
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.sqrt
 
+interface AudioCapturePort {
+    val isCapturing: Boolean
+
+    suspend fun runCaptureLoop(
+        sourcePreference: AudioInputSourcePreference,
+        enableAec: Boolean = false,
+        onFrame: suspend (pcm16Le: ByteArray, bytesRead: Int, normalizedRms: Float) -> Unit,
+        onError: (String) -> Unit
+    )
+
+    fun release()
+}
+
 /**
  * Responsável exclusivamente pela captura única de microfone em PCM 16-bit, 16 kHz, little-endian.
  * Usa Mutex + trava atômica para garantir matematicamente que nunca existam duas capturas
  * de AudioRecord abertas simultaneamente.
  */
-class AudioCaptureManager {
+class AudioCaptureManager : AudioCapturePort {
 
     companion object {
         private const val TAG = "AudioCapture"
@@ -34,13 +48,15 @@ class AudioCaptureManager {
     private val hardwareLock = Any()
     private val capturingFlag = AtomicBoolean(false)
     private var audioRecord: AudioRecord? = null
+    private var echoCanceler: AcousticEchoCanceler? = null
 
-    val isCapturing: Boolean
+    override val isCapturing: Boolean
         get() = capturingFlag.get()
 
     @SuppressLint("MissingPermission")
-    suspend fun runCaptureLoop(
+    override suspend fun runCaptureLoop(
         sourcePreference: AudioInputSourcePreference,
+        enableAec: Boolean,
         onFrame: suspend (pcm16Le: ByteArray, bytesRead: Int, normalizedRms: Float) -> Unit,
         onError: (String) -> Unit
     ) = withContext(Dispatchers.IO) {
@@ -74,6 +90,9 @@ class AudioCaptureManager {
             synchronized(hardwareLock) {
                 releaseLocked()
                 audioRecord = record
+                if (enableAec) {
+                    echoCanceler = attachAec(record.audioSessionId)
+                }
             }
 
             val frameBuffer = ByteArray(FRAME_BYTES_16K)
@@ -125,7 +144,7 @@ class AudioCaptureManager {
         }
     }
 
-    fun release() {
+    override fun release() {
         capturingFlag.set(false)
         synchronized(hardwareLock) {
             releaseLocked()
@@ -153,7 +172,26 @@ class AudioCaptureManager {
         }
     }
 
+    private fun attachAec(audioSessionId: Int): AcousticEchoCanceler? {
+        return try {
+            if (!AcousticEchoCanceler.isAvailable()) return null
+            AcousticEchoCanceler.create(audioSessionId)?.apply {
+                enabled = true
+                JarvisDiagnostics.log(DiagnosticLevel.INFO, TAG, "Cancelamento de eco (AEC) ativado.")
+            }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
     private fun releaseLocked() {
+        val aec = echoCanceler
+        echoCanceler = null
+        try {
+            aec?.release()
+        } catch (_: Exception) {
+        }
+
         val record = audioRecord ?: return
         audioRecord = null
         try {

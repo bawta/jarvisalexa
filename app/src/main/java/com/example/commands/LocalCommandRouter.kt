@@ -5,18 +5,25 @@ sealed interface LocalCommandResult {
     data class Handled(
         val actionDescription: String,
         val shouldEndConversation: Boolean = false,
-        val togglePlaybackMute: Boolean? = null
+        val togglePlaybackMute: Boolean? = null,
+        val confirmPendingAction: Boolean? = null
     ) : LocalCommandResult
 }
 
 /**
- * Camada estrutural de comandos locais em pt-BR (sem modelos pesados no aparelho).
- * Permite interceptar ações determinísticas antes de encaminhar ao Gemini Live.
+ * Camada determinística de comandos locais em pt-BR (sem modelos pesados no aparelho).
+ * Permite interceptar encerramento imediato, controle instantâneo de áudio e confirmação
+ * explícita de ações sensíveis antes de qualquer execução.
  */
 class LocalCommandRouter {
 
     fun tryHandle(rawText: String): LocalCommandResult {
-        val normalized = rawText.trim().lowercase()
+        val normalized = rawText
+            .trim()
+            .lowercase()
+            .replace(Regex("[.,!?;:]+"), " ")
+            .replace(Regex("\\s+"), " ")
+            .trim()
         if (normalized.isEmpty()) return LocalCommandResult.NotHandled
 
         return when (normalized) {
@@ -39,6 +46,21 @@ class LocalCommandRouter {
             "desmutar áudio" -> LocalCommandResult.Handled(
                 actionDescription = "Reprodução de áudio ativada localmente.",
                 togglePlaybackMute = true
+            )
+
+            "confirmar",
+            "sim confirmo",
+            "pode confirmar",
+            "confirmar ação" -> LocalCommandResult.Handled(
+                actionDescription = "Confirmação explícita recebida do usuário.",
+                confirmPendingAction = true
+            )
+
+            "cancelar ação",
+            "não confirmar",
+            "cancelar confirmação" -> LocalCommandResult.Handled(
+                actionDescription = "Ação sensível cancelada pelo usuário.",
+                confirmPendingAction = false
             )
 
             else -> LocalCommandResult.NotHandled

@@ -25,6 +25,13 @@ object SecurityPolicyGuard {
         ) == PackageManager.PERMISSION_GRANTED
     }
 
+    fun hasAccessNetworkStatePermission(context: Context): Boolean {
+        return ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.ACCESS_NETWORK_STATE
+        ) == PackageManager.PERMISSION_GRANTED
+    }
+
     fun inspectPosture(context: Context): SecurityPosture {
         return SecurityPosture(
             hasMicPermission = hasRecordAudioPermission(context),

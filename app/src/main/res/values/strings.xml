@@ -17,6 +17,8 @@
 
     <!-- Indicadores de status -->
     <string name="status_mic_active">Microfone ativo (16 kHz)</string>
+    <string name="status_mic_wake">Escuta Jarvis (16 kHz)</string>
+    <string name="status_mic_conversation">Microfone em conversa (16 kHz)</string>
     <string name="status_mic_paused">Microfone em espera</string>
     <string name="status_mic_denied">Permissão de microfone necessária</string>
     <string name="status_mic_error">Falha no hardware de áudio</string>
@@ -31,24 +33,35 @@
     <string name="firebase_notice_title">Modo demonstração local</string>
     <string name="firebase_notice_body">As respostas do Gemini Live requerem o Firebase AI Logic habilitado. Os fluxos de áudio (16 kHz / 24 kHz) e a interface estão ativos com respostas de exemplo.</string>
 
+    <!-- Indicadores de escuta e resposta -->
+    <string name="indicator_listening_active">Escuta: ouvindo você</string>
+    <string name="indicator_listening_standby">Escuta: aguardando \"Jarvis\"</string>
+    <string name="indicator_listening_inactive">Escuta: inativa</string>
+    <string name="indicator_responding_active">Resposta: falando em voz</string>
+    <string name="indicator_responding_idle">Resposta: em espera</string>
+
     <!-- Controles principais -->
-    <string name="action_start_conversation">Iniciar conversa</string>
-    <string name="action_end_conversation">Encerrar conversa</string>
+    <string name="action_start_conversation">Conversa manual</string>
+    <string name="action_end_conversation">Encerrar</string>
+    <string name="action_interrupt_response">Interromper resposta</string>
+    <string name="action_toggle_mute">Alternar som</string>
     <string name="action_grant_mic">Permitir microfone</string>
-    <string name="action_test_wake">Simular \"Jarvis\"</string>
-    <string name="action_start_service">Ativar escuta</string>
-    <string name="action_stop_service">Pausar escuta</string>
+    <string name="action_start_service">Ativar serviço</string>
+    <string name="action_stop_service">Pausar serviço</string>
     <string name="action_settings">Configurações</string>
     <string name="action_back">Voltar</string>
-    <string name="prompt_quick_hint">Diga \"Jarvis\" ou toque em Iniciar conversa</string>
-    <string name="prompt_send_text_hint">Ou digite um comando de teste em pt-BR…</string>
+    <string name="prompt_quick_hint">Diga \"Jarvis\" ou toque em Conversa manual</string>
+    <string name="prompt_send_text_hint">Ou digite uma pergunta em pt-BR…</string>
     <string name="action_send_text">Enviar</string>
+    <string name="confirmation_title">Confirmação necessária</string>
+    <string name="action_confirm_command">Confirmar</string>
+    <string name="action_cancel_command">Cancelar</string>
 
     <!-- Notificação do serviço -->
     <string name="notification_channel_name">Escuta contínua do Jarvis</string>
     <string name="notification_channel_desc">Mantém a detecção da palavra de ativação e a sessão de voz ativas</string>
     <string name="notification_title">Jarvis ativo</string>
-    <string name="notification_action_talk">Testar Jarvis</string>
+    <string name="notification_action_talk">Conversar</string>
     <string name="notification_action_stop">Pausar</string>
     <string name="notification_boot_tap_to_start">Toque para ativar a escuta do Jarvis</string>
 
@@ -65,6 +78,7 @@
     <string name="settings_audio_source_mic">MIC padrão</string>
     <string name="settings_playback_label">Reproduzir resposta em áudio (24 kHz PCM)</string>
     <string name="settings_playback_desc">Usa AudioTrack nativo de baixo consumo no alto-falante do dispositivo.</string>
+    <string name="settings_volume_label">Volume da resposta</string>
     <string name="settings_power_section">Energia e Serviço em Primeiro Plano</string>
     <string name="settings_wakelock_label">Manter CPU ativa com tela apagada</string>
     <string name="settings_wakelock_desc">Usa PARTIAL_WAKE_LOCK para escuta contínua no LineageOS 18.1 (aumenta leve consumo de energia).</string>

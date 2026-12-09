@@ -15,6 +15,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.model.JarvisScreenTarget
 import com.example.security.configureAppCheck
 import com.example.ui.MainViewModel
 import com.example.ui.screens.JarvisDashboardScreen
@@ -61,6 +62,20 @@ class MainActivity : ComponentActivity() {
                     }
                 }
 
+                LaunchedEffect(snapshot.pendingScreenNavigation) {
+                    val target = snapshot.pendingScreenNavigation ?: return@LaunchedEffect
+                    val destination = when (target) {
+                        JarvisScreenTarget.DASHBOARD -> ROUTE_DASHBOARD
+                        JarvisScreenTarget.SETTINGS -> ROUTE_SETTINGS
+                    }
+                    if (navController.currentDestination?.route != destination) {
+                        navController.navigate(destination) {
+                            launchSingleTop = true
+                        }
+                    }
+                    viewModel.consumeScreenNavigation()
+                }
+
                 NavHost(
                     navController = navController,
                     startDestination = ROUTE_DASHBOARD
@@ -68,12 +83,20 @@ class MainActivity : ComponentActivity() {
                     composable(ROUTE_DASHBOARD) {
                         JarvisDashboardScreen(
                             snapshot = snapshot,
+                            enableAudioPlayback = settings.enableAudioPlayback,
+                            playbackVolume = settings.playbackVolume,
                             onRequestMicPermission = requestRequiredPermissions,
                             onStartService = viewModel::startWakeService,
                             onStopService = viewModel::stopWakeService,
                             onStartConversation = viewModel::startManualConversation,
                             onEndConversation = viewModel::endConversation,
-                            onTriggerWakeSimulation = viewModel::triggerWakeSimulation,
+                            onInterruptResponse = viewModel::interruptResponse,
+                            onConfirmPendingCommand = viewModel::confirmPendingCommand,
+                            onCancelPendingCommand = viewModel::cancelPendingCommand,
+                            onTogglePlayback = {
+                                viewModel.setEnableAudioPlayback(!settings.enableAudioPlayback)
+                            },
+                            onVolumeChange = viewModel::setPlaybackVolume,
                             onSendTextCommand = viewModel::sendTextCommand,
                             onOpenSettings = { navController.navigate(ROUTE_SETTINGS) }
                         )
@@ -88,6 +111,7 @@ class MainActivity : ComponentActivity() {
                             onKeepWakeLockChange = viewModel::setKeepScreenOffWakeLock,
                             onAudioSourceChange = viewModel::setAudioInputSource,
                             onPlaybackChange = viewModel::setEnableAudioPlayback,
+                            onVolumeChange = viewModel::setPlaybackVolume,
                             onBack = { navController.popBackStack() }
                         )
                     }

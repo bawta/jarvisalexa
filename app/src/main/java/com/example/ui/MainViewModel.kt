@@ -66,6 +66,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         coordinator.endConversation()
     }
 
+    fun interruptResponse() {
+        coordinator.interruptResponse()
+    }
+
+    fun confirmPendingCommand() {
+        coordinator.confirmPendingCommand()
+    }
+
+    fun cancelPendingCommand() {
+        coordinator.cancelPendingCommand()
+    }
+
+    fun consumeScreenNavigation() {
+        coordinator.consumeScreenNavigation()
+    }
+
     fun sendTextCommand(text: String) {
         coordinator.sendTextCommand(text)
     }
@@ -97,6 +113,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun setEnableAudioPlayback(enabled: Boolean) {
         viewModelScope.launch {
             coordinator.settingsRepository.setEnableAudioPlayback(enabled)
+        }
+    }
+
+    fun setPlaybackVolume(volume: Float) {
+        viewModelScope.launch {
+            coordinator.settingsRepository.setPlaybackVolume(volume)
         }
     }
 }

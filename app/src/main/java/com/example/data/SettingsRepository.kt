@@ -25,6 +25,7 @@ class SettingsRepository(private val context: Context) {
         val KEEP_WAKELOCK = booleanPreferencesKey("keep_screen_off_wakelock")
         val AUDIO_INPUT_SOURCE = stringPreferencesKey("audio_input_source")
         val ENABLE_PLAYBACK = booleanPreferencesKey("enable_audio_playback")
+        val PLAYBACK_VOLUME = floatPreferencesKey("playback_volume")
     }
 
     val settingsFlow: Flow<JarvisSettings> = context.jarvisDataStore.data.map { prefs ->
@@ -37,7 +38,8 @@ class SettingsRepository(private val context: Context) {
             autoStartOnBoot = prefs[Keys.AUTO_START_ON_BOOT] ?: true,
             keepScreenOffWakeLock = prefs[Keys.KEEP_WAKELOCK] ?: true,
             audioInputSource = inputSource,
-            enableAudioPlayback = prefs[Keys.ENABLE_PLAYBACK] ?: true
+            enableAudioPlayback = prefs[Keys.ENABLE_PLAYBACK] ?: true,
+            playbackVolume = (prefs[Keys.PLAYBACK_VOLUME] ?: 0.85f).coerceIn(0f, 1f)
         )
     }
 
@@ -68,6 +70,12 @@ class SettingsRepository(private val context: Context) {
     suspend fun setEnableAudioPlayback(enabled: Boolean) {
         context.jarvisDataStore.edit { prefs ->
             prefs[Keys.ENABLE_PLAYBACK] = enabled
+        }
+    }
+
+    suspend fun setPlaybackVolume(volume: Float) {
+        context.jarvisDataStore.edit { prefs ->
+            prefs[Keys.PLAYBACK_VOLUME] = volume.coerceIn(0f, 1f)
         }
     }
 }

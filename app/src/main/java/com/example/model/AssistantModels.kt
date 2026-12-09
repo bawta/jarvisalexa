@@ -39,12 +39,33 @@ data class JarvisSettings(
     val autoStartOnBoot: Boolean = true,
     val keepScreenOffWakeLock: Boolean = true,
     val audioInputSource: AudioInputSourcePreference = AudioInputSourcePreference.VOICE_RECOGNITION,
-    val enableAudioPlayback: Boolean = true
+    val enableAudioPlayback: Boolean = true,
+    val playbackVolume: Float = 0.85f
+)
+
+enum class MicOwner {
+    NONE,
+    WAKE_DETECTOR,
+    GEMINI_CONVERSATION
+}
+
+enum class JarvisScreenTarget {
+    DASHBOARD,
+    SETTINGS
+}
+
+data class PendingCommandConfirmation(
+    val id: String,
+    val commandName: String,
+    val summaryPtBr: String,
+    val settingKey: String,
+    val rawValue: String
 )
 
 data class AssistantUiSnapshot(
     val state: AssistantState = AssistantState.INITIALIZING,
     val geminiState: GeminiConnectionState = GeminiConnectionState.DISCONNECTED,
+    val micOwner: MicOwner = MicOwner.NONE,
     val isOnline: Boolean = true,
     val isServiceRunning: Boolean = false,
     val hasMicPermission: Boolean = false,
@@ -52,5 +73,7 @@ data class AssistantUiSnapshot(
     val micLevel: Float = 0f,
     val isPlaceholderAiMode: Boolean = true,
     val statusDetail: String? = null,
-    val recentTurns: List<ConversationTurn> = emptyList()
+    val recentTurns: List<ConversationTurn> = emptyList(),
+    val pendingConfirmation: PendingCommandConfirmation? = null,
+    val pendingScreenNavigation: JarvisScreenTarget? = null
 )

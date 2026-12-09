@@ -57,6 +57,7 @@ fun SettingsScreen(
     onKeepWakeLockChange: (Boolean) -> Unit,
     onAudioSourceChange: (AudioInputSourcePreference) -> Unit,
     onPlaybackChange: (Boolean) -> Unit,
+    onVolumeChange: (Float) -> Unit,
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
@@ -182,6 +183,31 @@ fun SettingsScreen(
                         checked = settings.enableAudioPlayback,
                         onCheckedChange = onPlaybackChange,
                         tag = "playback_switch"
+                    )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = stringResource(R.string.settings_volume_label),
+                            style = MaterialTheme.typography.bodyLarge
+                        )
+                        Text(
+                            text = "${(settings.playbackVolume * 100).roundToInt()}%",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                    Slider(
+                        value = settings.playbackVolume,
+                        onValueChange = onVolumeChange,
+                        enabled = settings.enableAudioPlayback,
+                        valueRange = 0f..1f,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("settings_volume_slider")
                     )
                 }
 
