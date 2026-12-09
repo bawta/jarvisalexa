@@ -1,0 +1,6 @@
+{
+  "name": "Jarvis",
+  "description": "Assistente virtual de voz em português brasileiro com detecção local da palavra Jarvis e conversa por voz via Gemini Live.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

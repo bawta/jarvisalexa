@@ -1,0 +1,76 @@
+<resources>
+    <string name="app_name">Jarvis</string>
+    <string name="jarvis_title">JARVIS</string>
+    <string name="jarvis_subtitle">Assistente de Voz • Echo Show</string>
+
+    <!-- Estados do assistente -->
+    <string name="state_initializing">Inicializando</string>
+    <string name="state_awaiting_wake">Aguardando palavra Jarvis</string>
+    <string name="state_wake_detected">Palavra reconhecida</string>
+    <string name="state_connecting_gemini">Conectando ao Gemini</string>
+    <string name="state_listening">Ouvindo</string>
+    <string name="state_processing">Processando</string>
+    <string name="state_responding">Respondendo</string>
+    <string name="state_disconnected">Desconectado</string>
+    <string name="state_mic_error">Erro de microfone</string>
+    <string name="state_internet_error">Erro de internet</string>
+
+    <!-- Indicadores de status -->
+    <string name="status_mic_active">Microfone ativo (16 kHz)</string>
+    <string name="status_mic_paused">Microfone em espera</string>
+    <string name="status_mic_denied">Permissão de microfone necessária</string>
+    <string name="status_mic_error">Falha no hardware de áudio</string>
+    <string name="status_internet_online">Wi-Fi / Internet online</string>
+    <string name="status_internet_offline">Sem conexão com a internet</string>
+    <string name="status_gemini_disconnected">Gemini desconectado</string>
+    <string name="status_gemini_connecting">Conectando ao Gemini Live</string>
+    <string name="status_gemini_connected">Gemini conectado</string>
+    <string name="status_gemini_demo">Modo demonstração (requer Firebase)</string>
+
+    <!-- Aviso Firebase -->
+    <string name="firebase_notice_title">Modo demonstração local</string>
+    <string name="firebase_notice_body">As respostas do Gemini Live requerem o Firebase AI Logic habilitado. Os fluxos de áudio (16 kHz / 24 kHz) e a interface estão ativos com respostas de exemplo.</string>
+
+    <!-- Controles principais -->
+    <string name="action_start_conversation">Iniciar conversa</string>
+    <string name="action_end_conversation">Encerrar conversa</string>
+    <string name="action_grant_mic">Permitir microfone</string>
+    <string name="action_test_wake">Simular \"Jarvis\"</string>
+    <string name="action_start_service">Ativar escuta</string>
+    <string name="action_stop_service">Pausar escuta</string>
+    <string name="action_settings">Configurações</string>
+    <string name="action_back">Voltar</string>
+    <string name="prompt_quick_hint">Diga \"Jarvis\" ou toque em Iniciar conversa</string>
+    <string name="prompt_send_text_hint">Ou digite um comando de teste em pt-BR…</string>
+    <string name="action_send_text">Enviar</string>
+
+    <!-- Notificação do serviço -->
+    <string name="notification_channel_name">Escuta contínua do Jarvis</string>
+    <string name="notification_channel_desc">Mantém a detecção da palavra de ativação e a sessão de voz ativas</string>
+    <string name="notification_title">Jarvis ativo</string>
+    <string name="notification_action_talk">Testar Jarvis</string>
+    <string name="notification_action_stop">Pausar</string>
+    <string name="notification_boot_tap_to_start">Toque para ativar a escuta do Jarvis</string>
+
+    <!-- Configurações -->
+    <string name="settings_title">Configurações</string>
+    <string name="settings_wake_section">Detecção local (Sherpa-ONNX)</string>
+    <string name="settings_sensitivity_label">Sensibilidade da palavra \"Jarvis\"</string>
+    <string name="settings_sensitivity_desc">Valores maiores aumentam a detecção, valores menores reduzem falsos acionamentos.</string>
+    <string name="settings_kws_model_ready">Modelo Sherpa-ONNX int8 local ativo (2 threads, ARM32/16 kHz)</string>
+    <string name="settings_kws_model_missing">Modelo Sherpa-ONNX não empacotado em assets/sherpa-onnx-kws/. Escuta contínua usa monitor de nível acústico até os arquivos .onnx serem adicionados.</string>
+    <string name="settings_audio_section">Áudio e Hardware (Echo Show 5)</string>
+    <string name="settings_audio_source_voice">VOICE_RECOGNITION</string>
+    <string name="settings_audio_source_comm">VOICE_COMM (AEC)</string>
+    <string name="settings_audio_source_mic">MIC padrão</string>
+    <string name="settings_playback_label">Reproduzir resposta em áudio (24 kHz PCM)</string>
+    <string name="settings_playback_desc">Usa AudioTrack nativo de baixo consumo no alto-falante do dispositivo.</string>
+    <string name="settings_power_section">Energia e Serviço em Primeiro Plano</string>
+    <string name="settings_wakelock_label">Manter CPU ativa com tela apagada</string>
+    <string name="settings_wakelock_desc">Usa PARTIAL_WAKE_LOCK para escuta contínua no LineageOS 18.1 (aumenta leve consumo de energia).</string>
+    <string name="settings_boot_label">Iniciar serviço após reinicialização</string>
+    <string name="settings_boot_desc">Solicita inicialização automática no BOOT_COMPLETED respeitando restrições do Android 11.</string>
+    <string name="settings_architecture_section">Arquitetura e Segurança</string>
+    <string name="settings_architecture_info">Entrada PCM 16-bit 16 kHz • Saída PCM 16-bit 24 kHz • Sessão Gemini aberta sob demanda • App Check ativo sem chave fixa no APK.</string>
+    <string name="settings_diagnostics_section">Logs e Diagnóstico</string>
+</resources>
